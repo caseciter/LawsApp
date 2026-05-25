@@ -1,3 +1,6 @@
+Here is the complete, updated code for **LawsApp** with the custom-styled CSS logo brand integrated at the very top of the page. It matches your requested contrast styling using clean HTML/CSS blocks to keep it light and responsive.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,6 +24,30 @@
             max-width: 650px;
             width: 100%;
             text-align: center;
+        }
+
+        /* Pure HTML/CSS Logo Brand Header */
+        .logo-header {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #111111;
+            font-size: 1.6rem;
+            font-weight: normal;
+            margin-bottom: 30px;
+            user-select: none;
+        }
+
+        .logo-cite {
+            background-color: #ffffff;
+            color: #111111;
+            padding: 4px 12px;
+        }
+
+        .logo-case {
+            background-color: #111111;
+            color: #ffffff;
+            padding: 4px 12px;
         }
 
         h1 {
@@ -154,6 +181,11 @@
 <body>
 
     <div class="container">
+        <!-- Brand Header Logo Component -->
+        <div class="logo-header">
+            <span class="logo-cite">Cite</span><span class="logo-case">Case</span>
+        </div>
+
         <h1>LawsApp</h1>
         <p class="subtitle">AI Chat With Indian Laws</p>
 
@@ -182,7 +214,13 @@
                 Arbitration
             </a>
 
-         
+            <!-- Bharatiya Sakshya Adhiniyam Link -->
+            <a href="#" 
+               class="scripture-btn" 
+               target="_blank" 
+               rel="noopener noreferrer">
+                Bharatiya Sakshya Adhiniyam (BSA)
+            </a>
 
             <!-- How To Use Trigger -->
             <button id="openInstructions" class="scripture-btn secondary-btn how-to-use-btn">How To Use?</button>
@@ -190,7 +228,10 @@
             <!-- Share Feedback Trigger -->
             <button id="openFeedback" class="scripture-btn secondary-btn feedback-btn">Share Feedback</button>
         </div>
- 
+
+        <footer>
+            <p>Select a legal text to open its dedicated NotebookLM workspace.</p>
+        </footer>
     </div>
 
     <!-- How To Use Modal -->
@@ -200,7 +241,7 @@
             <h3>How To Use</h3>
             <ol>
                 <li>Click on any of the legal statutes or codes above.[cite: 1]</li>
-                <li>It will direct you to the relevant Google NoteBookLM chat  .[cite: 1]</li>
+                <li>It will direct you to the dedicated interactive AI workspace for that law.[cite: 1]</li>
                 <li>Sign in with your Gmail account to begin your legal research queries.[cite: 1]</li>
             </ol>
         </div>
@@ -249,3 +290,5 @@
 
 </body>
 </html>
+
+```
