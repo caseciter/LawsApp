@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LawsApp - AI Chat with Indian Laws</title>
+    <style>
+        /* Minimalist & High-Contrast Styling */
+        body {
+            font-family: Georgia, serif;
+            background-color: #ffffff;
+            color: #111111;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: normal;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        p.subtitle {
+            font-style: italic;
+            color: #555555;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        /* Clean, text-focused button design */
+        .scripture-btn {
+            display: block;
+            width: 100%;
+            max-width: 320px;
+            padding: 14px 20px;
+            font-family: Georgia, serif;
+            font-size: 1.1rem;
+            color: #111111;
+            background-color: #ffffff;
+            text-decoration: none;
+            border: 1px solid #111111;
+            border-radius: 0;
+            transition: all 0.2s ease-in-out;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .scripture-btn:hover {
+            background-color: #111111;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        /* Secondary Action Buttons (How to Use & Feedback) */
+        .secondary-btn {
+            background-color: #ffffff;
+            color: #555555;
+            border: 1px dashed #555555;
+            font-size: 0.95rem;
+            max-width: 220px;
+        }
+
+        .secondary-btn:hover {
+            background-color: #555555;
+            color: #ffffff;
+            border-style: solid;
+        }
+
+        .how-to-use-btn {
+            margin-top: 40px; /* Separates content links from interactions */
+        }
+
+        .feedback-btn {
+            margin-top: 0px;
+        }
+
+        footer {
+            margin-top: 60px;
+            font-size: 0.9rem;
+            color: #777777;
+        }
+
+        /* Modal Popup System */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(255,255,255,0.95);
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            margin: 10% auto; 
+            padding: 30px;
+            border: 1px solid #111111;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            text-align: left;
+        }
+
+        .close-btn {
+            color: #111111;
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Inside How To Use Modal */
+        .instructions h3 {
+            margin-top: 0;
+            font-weight: normal;
+            font-size: 1.3rem;
+            border-bottom: 1px solid #111111;
+            padding-bottom: 5px;
+        }
+
+        .instructions ol {
+            margin: 20px 0 0 20px;
+            padding: 0;
+        }
+
+        .instructions li {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>LawsApp</h1>
+        <p class="subtitle">AI Chat With Indian Laws</p>
+
+        <div class="button-container">
+            <a href="#" 
+               class="scripture-btn" 
+               target="_blank" 
+               rel="noopener noreferrer">
+                Bharatiya Nyaya Sanhita (BNS)
+            </a>
+
+            <a href="#" 
+               class="scripture-btn" 
+               target="_blank" 
+               rel="noopener noreferrer">
+                Bharatiya Nagarik Suraksha Sanhita (BNSS)
+            </a>
+
+            <a href="#" 
+               class="scripture-btn" 
+               target="_blank" 
+               rel="noopener noreferrer">
+                Bharatiya Sakshya Adhiniyam (BSA)
+            </a>
+
+            <a href="#" 
+               class="scripture-btn" 
+               target="_blank" 
+               rel="noopener noreferrer">
+                Constitution of India
+            </a>
+
+            <button id="openInstructions" class="scripture-btn secondary-btn how-to-use-btn">How To Use?</button>
+
+            <button id="openFeedback" class="scripture-btn secondary-btn feedback-btn">Share Feedback</button>
+        </div>
+
+        <footer>
+            <p>Select a legal text to open its dedicated NotebookLM workspace.</p>
+        </footer>
+    </div>
+
+    <div id="instructionsModal" class="modal">
+        <div class="modal-content instructions">
+            <span class="close-btn" onclick="closeModal('instructionsModal')">&times;</span>
+            <h3>How To Use</h3>
+            <ol>
+                <li>Click on any of the legal texts above.</li>
+                <li>It takes you to our dedicated chatbox for that law.</li>
+                <li>Sign in with your Gmail account to begin querying.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content" style="max-width: 600px; margin: 5% auto;">
+            <span class="close-btn" onclick="closeModal('feedbackModal')">&times;</span>
+            <iframe data-tally-src="https://tally.so/embed/xXlzpJ?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="550" frameborder="0" marginheight="0" marginwidth="0" title="LawsApp Feedback"></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Open Logic
+        document.getElementById("openInstructions").onclick = function() {
+            document.getElementById("instructionsModal").style.display = "block";
+        }
+
+        document.getElementById("openFeedback").onclick = function() {
+            document.getElementById("feedbackModal").style.display = "block";
+            loadTally();
+        }
+
+        // Close Logic
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+        }
+
+        // Close when clicking outside content area
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+            }
+        }
+
+        // Tally embed loader
+        function loadTally() {
+            var d=document, w="https://tally.so/widgets/embed.js", v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};
+            if("undefined"!=typeof Tally) v();
+            else if(d.querySelector('script[src="'+w+'"]')==null){
+                var s=d.createElement("script"); s.src=w; s.onload=v; s.onerror=v; d.body.appendChild(s);
+            }
+        }
+    </script>
+
+</body>
+</html>
