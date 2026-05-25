@@ -84,7 +84,7 @@
         }
 
         .how-to-use-btn {
-            margin-top: 40px; /* Separates content links from interactions */
+            margin-top: 40px;
         }
 
         .feedback-btn {
@@ -158,20 +158,31 @@
         <p class="subtitle">AI Chat With Indian Laws</p>
 
         <div class="button-container">
-            <a href="#" 
+            <!-- Constitutional Law Link -->
+            <a href="https://notebooklm.google.com/notebook/1a132c53-a831-4e5f-a08f-2dc6ed70f843/preview" 
                class="scripture-btn" 
                target="_blank" 
                rel="noopener noreferrer">
-                Bharatiya Nyaya Sanhita (BNS)
+                Constitutional Law
             </a>
 
-            <a href="#" 
+            <!-- Criminal Law Link -->
+            <a href="https://notebooklm.google.com/notebook/150aab09-4c74-429f-a7a8-1067ac14e10a/preview" 
                class="scripture-btn" 
                target="_blank" 
                rel="noopener noreferrer">
-                Bharatiya Nagarik Suraksha Sanhita (BNSS)
+                Criminal Law
             </a>
 
+            <!-- Arbitration Link -->
+            <a href="https://notebooklm.google.com/notebook/dba6b225-9f90-420f-b35a-7cad6a47bd5b/preview" 
+               class="scripture-btn" 
+               target="_blank" 
+               rel="noopener noreferrer">
+                Arbitration
+            </a>
+
+            <!-- Bharatiya Sakshya Adhiniyam Link -->
             <a href="#" 
                class="scripture-btn" 
                target="_blank" 
@@ -179,15 +190,10 @@
                 Bharatiya Sakshya Adhiniyam (BSA)
             </a>
 
-            <a href="#" 
-               class="scripture-btn" 
-               target="_blank" 
-               rel="noopener noreferrer">
-                Constitution of India
-            </a>
-
+            <!-- How To Use Trigger -->
             <button id="openInstructions" class="scripture-btn secondary-btn how-to-use-btn">How To Use?</button>
 
+            <!-- Share Feedback Trigger -->
             <button id="openFeedback" class="scripture-btn secondary-btn feedback-btn">Share Feedback</button>
         </div>
 
@@ -196,18 +202,20 @@
         </footer>
     </div>
 
+    <!-- How To Use Modal -->
     <div id="instructionsModal" class="modal">
         <div class="modal-content instructions">
             <span class="close-btn" onclick="closeModal('instructionsModal')">&times;</span>
             <h3>How To Use</h3>
             <ol>
-                <li>Click on any of the legal texts above.</li>
-                <li>It takes you to our dedicated chatbox for that law.</li>
-                <li>Sign in with your Gmail account to begin querying.</li>
+                <li>Click on any of the legal statutes or codes above.[cite: 1]</li>
+                <li>It will direct you to the dedicated interactive AI workspace for that law.[cite: 1]</li>
+                <li>Sign in with your Gmail account to begin your legal research queries.[cite: 1]</li>
             </ol>
         </div>
     </div>
 
+    <!-- Tally Feedback Modal -->
     <div id="feedbackModal" class="modal">
         <div class="modal-content" style="max-width: 600px; margin: 5% auto;">
             <span class="close-btn" onclick="closeModal('feedbackModal')">&times;</span>
